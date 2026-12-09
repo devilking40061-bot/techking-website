@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TechKing - Technology, Android, AI and Software tutorials in Bangla and English.">
+<meta name="theme-color" content="#101827">
+<title>TechKing - Technology & AI</title>
+<style>
+:root {
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --text:#172033;
+  --muted:#697586;
+  --accent:#635bff;
+  --border:#e6eaf0;
+}
+.dark {
+  --bg:#0b1120;
+  --card:#151e30;
+  --text:#f1f5f9;
+  --muted:#a0aec0;
+  --accent:#8b83ff;
+  --border:#293449;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+  transition:.25s;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,92%);margin:auto}
+header {
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+}
+.nav {
+  min-height:72px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo {font-size:26px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--accent)}
+nav {display:flex;gap:22px;align-items:center}
+nav a {font-size:14px;font-weight:600}
+nav a:hover {color:var(--accent)}
+.actions {display:flex;gap:10px;align-items:center}
+button {
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  padding:9px 13px;
+  border-radius:9px;
+  cursor:pointer;
+}
+.hero {
+  margin-top:35px;
+  padding:55px 35px;
+  border-radius:22px;
+  color:white;
+  background:linear-gradient(120deg,#151b40,#3448a5,#625bff);
+}
+.hero small {opacity:.8;font-weight:700;letter-spacing:2px}
+.hero h1 {font-size:clamp(32px,6vw,55px);line-height:1.15;margin:15px 0}
+.hero p {max-width:580px;color:#e2e7ff}
+.primary {
+  display:inline-block;
+  background:white;color:#303b8c;
+  padding:12px 20px;
+  margin-top:23px;border-radius:10px;
+  font-weight:bold;
+}
+.section {padding:42px 0 10px}
+.section-head {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:12px;margin-bottom:20px;
+}
+.section h2 {font-size:25px}
+.search {
+  display:block;width:100%;
+  padding:14px 16px;
+  margin:20px 0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  font-size:15px;
+  outline:none;
+}
+.categories {
+  display:flex;gap:10px;flex-wrap:wrap;
+  margin:18px 0 25px;
+}
+.categories button.active {
+  background:var(--accent);color:white;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.article {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  transition:.2s;
+}
+.article:hover {transform:translateY(-4px)}
+.article img {
+  width:100%;height:175px;object-fit:cover;
+  background:#dce2f0;
+}
+.article-body {padding:18px}
+.tag {font-size:12px;color:var(--accent);font-weight:bold}
+.article h3 {font-size:18px;margin:8px 0}
+.article p {font-size:14px;color:var(--muted)}
+.read {
+  display:inline-block;margin-top:15px;
+  color:var(--accent);font-weight:bold;font-size:14px;
+}
+.empty {padding:30px;color:var(--muted);text-align:center}
+footer {
+  margin-top:55px;padding:35px 0;
+  background:var(--card);
+  border-top:1px solid var(--border);
+}
+.footer-inner {
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+footer p,footer a {font-size:13px;color:var(--muted)}
+footer a {margin-right:14px}
+@media(max-width:750px) {
+  nav {display:none}
+  .grid {grid-template-columns:repeat(2,1fr);gap:12px}
+  .hero {padding:38px 23px}
+}
+@media(max-width:460px) {
+  .grid {grid-template-columns:1fr}
+  .article img {height:200px}
+  .logo {font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#">Tech<span>King</span></a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#latest">Latest</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="actions">
+      <button id="lang" aria-label="Change language">বাংলা</button>
+      <button id="theme" aria-label="Toggle theme">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <small id="eyebrow">WELCOME TO TECHKING</small>
+    <h1 id="heroTitle">Explore the World of Technology</h1>
+    <p id="heroText">Discover useful Android tips, AI tools, software guides and the latest technology tutorials.</p>
+    <a href="#latest" class="primary" id="heroButton">Explore Articles →</a>
+  </section>
+
+  <section class="section" id="categories">
+    <h2 id="catTitle">Explore Categories</h2>
+    <div class="categories">
+      <button class="active" data-category="All">All</button>
+      <button data-category="AI">AI Tools</button>
+      <button data-category="Android">Android</button>
+      <button data-category="Software">Software</button>
+      <button data-category="Technology">Technology</button>
+    </div>
+  </section>
+
+  <section class="section" id="latest">
+    <div class="section-head">
+      <h2 id="latestTitle">Latest Articles</h2>
+    </div>
+    <input class="search" id="search"
+      placeholder="Search articles..."
+      aria-label="Search articles">
+
+    <div class="grid" id="articles"></div>
+    <div class="empty" id="empty" hidden>No articles found.</div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="container footer-inner">
+    <div>
+      <div class="logo">Tech<span>King</span></div>
+      <p id="footerText">Technology made simple for everyone.</p>
+    </div>
+    <div>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="disclaimer.html">Disclaimer</a>
+    </div>
+    <p>© <span id="year"></span> TechKing. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const posts = [
+  {
+    title:"Discover Useful AI Tools",
+    bn:"দরকারি AI Tools সম্পর্কে জানুন",
+    category:"AI",
+    description:"Explore AI tools that can help with everyday tasks and productivity.",
+    descBn:"দৈনন্দিন কাজ ও উৎপাদনশীলতায় সহায়তা করে এমন AI Tools সম্পর্কে জানুন।",
+    image:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700",
+    url:"#"
+  },
+  {
+    title:"Essential Android Tips",
+    bn:"গুরুত্বপূর্ণ Android টিপস",
+    category:"Android",
+    description:"Learn useful Android features and settings for everyday use.",
+    descBn:"Android-এর প্রয়োজনীয় ফিচার ও সেটিংস সম্পর্কে শিখুন।",
+    image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",
+    url:"#"
+  },
+  {
+    title:"Best Productivity Software",
+    bn:"সেরা Productivity Software",
+    category:"Software",
+    description:"A guide to useful software for study, work and organization.",
+    descBn:"পড়াশোনা, কাজ ও পরিকল্পনার জন্য প্রয়োজনীয় Software গাইড।",
+    image:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700",
+    url:"#"
+  },
+  {
+    title:"Understand Modern Technology",
+    bn:"আধুনিক প্রযুক্তি বুঝুন",
+    category:"Technology",
+    description:"Simple explanations of modern technology and digital concepts.",
+    descBn:"আধুনিক প্রযুক্তি ও ডিজিটাল বিষয় সহজভাবে বুঝুন।",
+    image:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700",
+    url:"#"
+  }
+];
+
+let category="All";
+let bengali=false;
+
+const list=document.getElementById("articles");
+const search=document.getElementById("search");
+
+function render(){
+  const query=search.value.toLowerCase();
+  const filtered=posts.filter(p=>{
+    const matchCat=category==="All" || p.category===category;
+    const matchText=(p.title+" "+p.bn+" "+p.description+" "+p.descBn).toLowerCase().includes(query);
+    return matchCat && matchText;
+  });
+
+  list.innerHTML=filtered.map(p=>`
+    <article class="article">
+      <img src="${p.image}" alt="${p.category}" loading="lazy">
+      <div class="article-body">
+        <span class="tag">${p.category}</span>
+        <h3>${bengali?p.bn:p.title}</h3>
+        <p>${bengali?p.descBn:p.description}</p>
+        <a class="read" href="${p.url}">${bengali?"আরও পড়ুন →":"Read More →"}</a>
+      </div>
+    </article>
+  `).join("");
+
+  document.getElementById("empty").hidden=filtered.length!==0;
+}
+
+document.querySelectorAll("[data-category]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelector(".categories .active")?.classList.remove("active");
+    btn.classList.add("active");
+    category=btn.dataset.category;
+    render();
+  });
+});
+
+search.addEventListener("input",render);
+
+document.getElementById("theme").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+  document.getElementById("theme").textContent=
+    document.body.classList.contains("dark")?"☀":"☾";
+});
+
+document.getElementById("lang").addEventListener("click",()=>{
+  bengali=!bengali;
+  document.getElementById("lang").textContent=bengali?"English":"বাংলা";
+  document.getElementById("eyebrow").textContent=bengali?"TECHKING-এ স্বাগতম":"WELCOME TO TECHKING";
+  document.getElementById("heroTitle").textContent=bengali?"প্রযুক্তির বিশ্বকে জানুন":"Explore the World of Technology";
+  document.getElementById("heroText").textContent=bengali?"Android, AI Tools, Software ও প্রযুক্তির প্রয়োজনীয় গাইড পড়ুন।":"Discover useful Android tips, AI tools, software guides and technology tutorials.";
+  document.getElementById("heroButton").textContent=bengali?"আর্টিকেল দেখুন →":"Explore Articles →";
+  document.getElementById("catTitle").textContent=bengali?"বিভাগসমূহ":"Explore Categories";
+  document.getElementById("latestTitle").textContent=bengali?"সর্বশেষ আর্টিকেল":"Latest Articles";
+  search.placeholder=bengali?"আর্টিকেল খুঁজুন...":"Search articles...";
+  document.getElementById("footerText").textContent=bengali?"সবার জন্য সহজ প্রযুক্তি।":"Technology made simple for everyone.";
+  document.querySelectorAll("[data-category]").forEach((btn,i)=>{
+    btn.textContent=bengali?["সব","AI টুলস","অ্যান্ড্রয়েড","সফটওয়্যার","প্রযুক্তি"][i]:["All","AI Tools","Android","Software","Technology"][i];
+  });
+  render();
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
