@@ -1,33 +1,13 @@
 
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/about.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/contact.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/privacy-policy.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/disclaimer.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/ai-tools.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/android-tips.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/software-guide.html</loc>
-  </url>
-  <url>
-    <loc>https://techking.foysal-pay-2026.workers.dev/technology-guide.html</loc>
-  </url>
-
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/about.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/contact.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/privacy-policy.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/disclaimer.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/ai-tools.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/android-tips.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/software-guide.html</loc></url>
+  <url><loc>https://techking.foysal-pay-2026.workers.dev/technology-guide.html</loc></url>
 </urlset>
