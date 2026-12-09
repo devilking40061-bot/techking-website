@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://techking.foysal-pay-2026.workers.dev/sitemap.xml
